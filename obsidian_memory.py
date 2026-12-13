@@ -27,7 +27,7 @@ Commands:
   python obsidian_memory.py restore 2026-10-05-favorite-language.md --yes    (actually restore)
 
 Settings (environment variables, all optional):
-  GHOST_VAULT_MEMORY   vault folder      (default C:\\ghost\\Vault\\Memory)
+  GHOST_VAULT_MEMORY   vault folder      (default E:\\ghost\\Vault\\Memory)
   GHOST_CHAT_MODEL     Ollama chat model (default qwen2.5:3b)
   GHOST_EMBED_MODEL    embedding model   (default nomic-embed-text)
   GHOST_OLLAMA_URL     Ollama address    (default http://localhost:11434)
@@ -46,7 +46,7 @@ from pathlib import Path
 from datetime import datetime
 from collections import Counter
 
-VAULT = os.environ.get("GHOST_VAULT_MEMORY", r"C:\ghost\Vault\Memory")
+VAULT = os.environ.get("GHOST_VAULT_MEMORY", r"E:\ghost\Vault\Memory")
 OLLAMA = os.environ.get("GHOST_OLLAMA_URL", "http://localhost:11434")
 EMBED_MODEL = os.environ.get("GHOST_EMBED_MODEL", "nomic-embed-text")
 CHAT_MODEL = os.environ.get("GHOST_CHAT_MODEL", "qwen2.5:3b")

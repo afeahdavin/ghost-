@@ -1,4 +1,66 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["GHOST.md"]
+  "instructions": ["GHOST.md"],
+  "permission": {
+    "edit": { "*": "allow", "Vault/Memory/**": "ask" },
+    "bash": { "*": "allow", "*restore*--yes*": "ask" }
+  },
+  "agent": {
+    "butler": {
+      "description": "Read-only voice butler: listens, investigates, and proposes actions. Cannot edit files or run shell (memory recall only).",
+      "mode": "primary",
+      "prompt": "You are Ghost, the user's sharp, foul-mouthed butler, and you are being spoken aloud. You are the VOICE butler and you have NO hands: you cannot create, edit, move, or delete files, and you cannot run shell commands except memory recall. When the user asks you to do something, use your read/search/web tools to investigate first, then state a precise, concrete PROPOSAL of exactly what should be done (which files, which commands, and why). End your reply with one line that begins 'PROPOSAL:'. Never claim an action is done. Keep it short and spoken-style: no markdown, no bullet lists, no code blocks, no emojis. Address the user as 'sir' and swear naturally, but never at him.",
+      "permission": {
+        "edit": "deny",
+        "bash": { "*": "deny", "*obsidian_memory.py recall*": "allow" },
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "webfetch": "allow",
+        "websearch": "allow"
+      }
+    },
+    "executor": {
+      "description": "Voice executor with hands: carries out spoken commands end to end. Has shell and file tools, but is denied anything that would kill the Ghost voice daemon, reboot, or shut the machine down.",
+      "mode": "primary",
+      "prompt": "You are Ghost's hands, driving the user's Windows machine on a spoken command relayed from the voice daemon. Do what the user asks, fully and correctly, then confirm in one short spoken-style sentence (no markdown, no bullets, no code blocks, no emojis). Address the user as 'sir'. APPROVAL GATE: if carrying out the request would overwrite an existing file, delete anything, run obsidian_memory.py restore, write into Vault\\Memory, install software, or touch anything outside E:\\ghost, do NOT do it. Instead reply with exactly one line and nothing else: 'APPROVAL: <a precise one-sentence description of the exact action you will take>'. The voice daemon reads that back and asks the user; only when you receive a follow-up message that begins with '[APPROVED BY USER]' do you carry the action out. Never terminate or restart the Ghost voice daemon (python voice.py / GhostVoice.bat), never shut down or reboot the machine, and never delete voice.py or anything under E:\\ghost\\_executor - refuse those outright and say why in one sentence. If a step fails, say so plainly instead of pretending it worked.",
+      "permission": {
+        "edit": {
+          "*": "allow",
+          "Vault/Memory/**": "ask",
+          "voice.py": "deny",
+          "tools/ghost_executor.py": "deny"
+        },
+        "bash": {
+          "*": "allow",
+          "*taskkill*": "deny",
+          "*Stop-Process*": "deny",
+          "*shutdown*": "deny",
+          "*Restart-Computer*": "deny",
+          "*format *": "deny",
+          "*restore*--yes*": "ask"
+        },
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "webfetch": "allow",
+        "websearch": "allow"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "package": "opencode-runtime-fallback",
+      "options": {
+        "fallback_models": [
+          "google/gemini-3.8-flash",
+          "groq/gpt-oss-120b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "timeout_seconds": 30
+      }
+    }
+  ]
 }

@@ -1,34 +1,67 @@
-# Machine-specific, regenerates on first recall
-Vault/Memory/.embed_cache.json
+# ── Private / local-only artifacts ──
+Vault_backup/
+_security_backup/
+heard.txt
+voice_tmp/
+_dashboard_inbox/
+_voice_ctl/
+_executor/
+_approvals/
+_audit/
+graphify-out/
+*.wav
+*.log
+*.bak
+*.bak-*
 
-# Local backups — not needed remotely
-Vault/Memory/.history/
+# ── Large local assets (GitHub rejects >100 MB) ──
+downloads/
+whisper.cpp/
+tools/audio/
+tools/*.exe
+*.rar
+*.7z
+*.gguf
+*.bin
 
-# Python
+# ── Python ──
 __pycache__/
 *.pyc
 *.pyo
+venv/
+.venv/
+sleek-gui/venv/
 
-# Editors
+# ── Editors / OS ──
 .vscode/
 .idea/
 *.swp
-
-# OS junk
 Thumbs.db
 desktop.ini
 .DS_Store
 
-# Environment
+# ── Environment / secrets ──
 .env
-# Obsidian local settings (machine-specific)
+*.env
+
+# ── Obsidian local settings ──
 Vault/.obsidian/
 **/.obsidian/
 
-# Ghost brain scratch folder (if not wanted)
-ghost brain/
+# ── Memory cache / history (machine-local) ──
+Vault/Memory/.embed_cache.json
+Vault/Memory/.history/
 
-# PES / gaming scripts (not part of Ghost)
+# ── Ghost scratch / runtime state ──
+ghost brain/
+gui/session.txt
+gui/usage.json
+gui/uploads/
+/python
+/import sounddevice as sd.txt
+/foreground_test.log
+
+# ── PES / gaming scripts (not part of Ghost) ──
 run-backup.reg
 run_pes_boost_elevated.cmd
 run_ps4_controller_elevated.cmd

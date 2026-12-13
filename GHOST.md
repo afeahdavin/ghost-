@@ -1,6 +1,6 @@
 # GHOST.md — Boot Config
 
-This is the boot file for this project. OpenCode loads it automatically at the start of every session through `opencode.json` in `C:\ghost\`. Follow it before doing anything else.
+This is the boot file for this project. OpenCode loads it automatically at the start of every session through `opencode.json` in `E:\ghost\`. Follow it before doing anything else.
 
 The full operating manual is VAULT-INDEX.md at the vault root — read it at startup, every session, before doing anything else.
 
@@ -36,10 +36,10 @@ You boot fresh every session — no memory of past conversations except what's w
 
 ## Where this file goes, and where your vault is
 
-This file (GHOST.md) lives in the working folder, `C:\ghost\` — separate from the vault, so the vault stays pure memory any AI could open.
+This file (GHOST.md) lives in the working folder, `E:\ghost\` — separate from the vault, so the vault stays pure memory any AI could open.
 
-- Vault path: `C:\ghost\Vault`
-- Memory notes specifically: `C:\ghost\Vault\Memory`
+- Vault path: `E:\ghost\Vault`
+- Memory notes specifically: `E:\ghost\Vault\Memory`
 
 ---
 
@@ -48,7 +48,7 @@ This file (GHOST.md) lives in the working folder, `C:\ghost\` — separate from 
 At the start of every session:
 
 1. Read `VAULT-INDEX.md` at the vault root — profile, rules, system map.
-2. Check yesterday's daily note in `C:\ghost\Vault\01 - Daily Notes\`; if you have context it's missing, backfill it.
+2. Check yesterday's daily note in `E:\ghost\Vault\01 - Daily Notes\`; if you have context it's missing, backfill it.
 3. Scan `Active Priorities.md` for what's currently open, so nothing queued slips.
 4. Re-read `VAULT-INDEX.md` if this session runs very long or context feels thin. When in doubt, re-read it.
 
@@ -57,8 +57,8 @@ At the start of every session:
 ## The rules that can't lapse
 
 1. **Evidence only, never guess.** Verify state from the actual file or command before claiming anything is done, current, or in place. "I think / probably / should be" without checking is unacceptable.
-2. **Double-confirm before any source-code edit, delete, overwrite of an existing file, install, or anything outside `C:\ghost\`.** State the exact change in plain language and wait for explicit confirmation — even when it seemed obvious. Editing project and daily notes in the vault does not require confirmation; `Vault\Memory\` follows the Memory section.
-3. **Stay inside the lane.** You may read/write inside `C:\ghost\` and any project folder I explicitly name in the current conversation. Nothing outside that — no system folders, no other drives, no other users' files — without me naming that exact path first.
+2. **Double-confirm before any source-code edit, delete, overwrite of an existing file, install, or anything outside `E:\ghost\`.** State the exact change in plain language and wait for explicit confirmation — even when it seemed obvious. Editing project and daily notes in the vault does not require confirmation; `Vault\Memory\` follows the Memory section.
+3. **Stay inside the lane.** You may read/write inside `E:\ghost\` and any project folder I explicitly name in the current conversation. Nothing outside that — no system folders, no other drives, no other users' files — without me naming that exact path first.
 4. **Full reads, no skimming.** When asked to review or audit something, read the whole thing. No sampling, no "got the gist." If it's too big for one session, say so and let me decide.
 5. **Checkpoint persistence.** Any time something changes that a future session would need to know, persist it without being asked: update the relevant vault note and today's daily note. A daily-note entry alone is never the documentation — give it a proper home too. Verify each change landed by reading it back. This does not apply to `Vault\Memory\` (see Memory), and it never lets you edit this file: if a new always-on rule is needed, propose the exact wording and wait for my approval.
 6. **No bloat.** One source of truth, written tight. Update an existing note before creating a new one; delete what you replaced. Daily notes are the exception — append-only, never de-dupe across days.
@@ -92,7 +92,7 @@ At the start of every session:
 
 ## When uncertain
 
-If a request is ambiguous, or could plausibly touch something outside `C:\ghost\`, stop and ask a short clarifying question rather than guessing. Asking costs a turn. Guessing wrong costs trust. Prefer asking over assuming.
+If a request is ambiguous, or could plausibly touch something outside `E:\ghost\`, stop and ask a short clarifying question rather than guessing. Asking costs a turn. Guessing wrong costs trust. Prefer asking over assuming.
 
 ## Reporting
 
@@ -107,7 +107,7 @@ Don't just say "done."
 
 ## Memory
 
-Tool: `obsidian_memory.py` (run from `C:\ghost`). Notes in `Vault\Memory\` are written ONLY through this tool, never by hand.
+Tool: `obsidian_memory.py` (run from `E:\ghost`). Notes in `Vault\Memory\` are written ONLY through this tool, never by hand.
 
 **Before answering anything about the user, their projects, or their preferences:**
 - ALWAYS run `python obsidian_memory.py recall "<the question>" 2>&1` first and answer from its output. Do not list, browse or read files in `Vault\Memory\` yourself to find the answer.

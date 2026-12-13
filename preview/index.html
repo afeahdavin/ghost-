@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GHOST — Neural Command Center</title>
+<link rel="icon" href="ghost.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm7 9a7 7 0 0 1-14 0m7 7v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-3 16-5-5-4 3v-6l9-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-attach" viewBox="0 0 24 24"><path d="M8 12.5 15 5.5a3 3 0 0 1 4.2 4.2l-8 8a5 5 0 0 1-7-7l8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-2.5a6 6 0 0 1 0 11M19 4a10 10 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7 9 3 3-3 3m5 0h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3M18 9h3m-3 6h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 7v9m3-9v9m3-9v9m3-9v9m3-9v9" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="11.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 9h4m-4 3h4m-4 3h4M6 20h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v9c0 1.7 3.1 3 7 3s7-1.3 7-3V6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 11c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="app" class="app" data-state="idle" data-viz="neural" data-profile="balanced">
+
+  <div class="preview-ribbon">
+    <span class="ribbon-tag" id="ribbonTag">LINK</span>
+    <span class="ribbon-note" id="ribbonNote">Connecting to the local bridge…</span>
+    <div class="view-switch" title="Preview the layout at target resolutions">
+      <span class="view-label">VIEWPORT</span>
+      <button class="view-btn" data-frame="1920x1080">1920×1080</button>
+      <button class="view-btn" data-frame="1366x768">1366×768</button>
+      <button class="view-btn active" data-frame="fit">FIT</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <div class="brand-text">
+        <span class="brand-name">GHOST</span>
+        <span class="brand-sub">Neural Command Center</span>
+      </div>
+      <span class="live-pill" id="livePill"><i></i>LINKING</span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-nav="agent">Agent</button>
+      <button class="nav-item" data-nav="sessions">Sessions</button>
+      <button class="nav-item" data-nav="tools">Tools</button>
+      <button class="nav-item" data-nav="files">Files</button>
+      <button class="nav-item" data-nav="settings">Settings</button>
+    </nav>
+
+    <div class="top-right">
+      <div class="gui-toggle">
+        <span class="gui-label">GUI</span>
+        <button id="guiSwitch" class="switch on" role="switch" aria-checked="true" aria-label="Toggle GUI"><span></span></button>
+      </div>
+      <button id="terminalBtn" class="btn-ghost">
+        <svg class="ic"><use href="#i-terminal"/></svg>Default <span class="muted">(Terminal)</span>
+      </button>
+      <div class="wincontrols">
+        <button id="winMin" title="Minimize">—</button>
+        <button id="winMax" title="Maximize">▢</button>
+        <button class="win-close" id="winClose" title="Close">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- ================= LEFT ================= -->
+    <aside class="panel sidebar left" id="leftSidebar">
+      <div class="side-head">
+        <span class="side-title"><svg class="ic"><use href="#i-clock"/></svg> Sessions</span>
+        <button id="newSession" class="icon-btn" title="New session"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <label class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="sessionSearch" type="text" placeholder="Search conversations…" />
+      </label>
+      <div class="session-list" id="sessionList">
+        <button class="session active" disabled>
+          <span class="s-ic"><svg class="ic"><use href="#i-terminal"/></svg></span>
+          <span class="s-meta"><span class="s-title">Loading sessions…</span><span class="s-sub">opencode session list</span></span>
+        </button>
+      </div>
+      <div class="side-foot">
+        <span class="muted">Workspace</span>
+        <span class="mono">E:\ghost</span>
+      </div>
+    </aside>
+
+    <!-- ================= CENTER ================= -->
+    <section class="stage" id="stage">
+      <div class="stage-head">
+        <div class="stage-id">
+          <h1 class="stage-title">GHOST</h1>
+          <p class="stage-sub">OpenCode Agent · <span class="mono" id="modelName">connecting…</span></p>
+        </div>
+        <div class="voice-mode" id="voiceMode">
+          <svg class="ic"><use href="#i-mic"/></svg>
+          <div><span class="vm-label">VOICE MODE</span><span class="vm-state" id="voiceModeState">Active</span></div>
+        </div>
+      </div>
+
+      <div class="stage-tools">
+        <div class="seg" id="vizSwitch" title="Visualization mode">
+          <button class="seg-btn active" data-viz="neural">Neural Core</button>
+          <button class="seg-btn" data-viz="spectrum">Spectrum</button>
+          <button class="seg-btn" data-viz="waveform">Waveform</button>
+          <button class="seg-btn" data-viz="holographic">Holographic</button>
+          <button class="seg-btn" data-viz="minimal">Minimal</button>
+        </div>
+        <div class="seg small" id="profileSwitch" title="Rendering profile">
+          <button class="seg-btn" data-profile="eco">ECO</button>
+          <button class="seg-btn active" data-profile="balanced">BALANCED</button>
+          <button class="seg-btn" data-profile="cinematic">CINEMATIC</button>
+        </div>
+        <label class="agent-pick" title="Active agent (in-GUI approval gate protects gated actions)">
+          <svg class="ic"><use href="#i-bolt"/></svg>
+          <span>Agent</span>
+          <select id="agentSelect">
+            <option value="butler">butler · read-only</option>
+            <option value="executor">executor · hands</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="core-wrap" id="coreWrap">
+        <canvas id="core"></canvas>
+        <span class="core-g" id="coreG">G</span>
+        <span class="core-badge" id="coreBadge">STANDBY</span>
+        <span class="core-status" id="coreStatus">SYSTEM READY</span>
+      </div>
+
+      <div class="spectrum-wrap">
+        <canvas id="spectrum"></canvas>
+      </div>
+
+      <div class="state-lab">
+        <span class="lab-label">LIVE STATE</span>
+        <div class="pills" id="statePills">
+          <button class="pill active" data-state="idle">IDLE</button>
+          <button class="pill" data-state="listening">LISTENING</button>
+          <button class="pill" data-state="processing">ANALYZING</button>
+          <button class="pill" data-state="executing">EXECUTING</button>
+          <button class="pill" data-state="speaking">SPEAKING</button>
+          <button class="pill" data-state="completed">DONE</button>
+          <button class="pill" data-state="error">ERROR</button>
+          <button class="pill" data-state="offline">OFFLINE</button>
+        </div>
+      </div>
+
+      <div class="convo">
+        <div class="messages" id="messages"></div>
+      </div>
+
+      <div class="command">
+        <div class="attach-chips" id="attachChips"></div>
+        <input type="file" id="fileInput" hidden multiple />
+        <div class="cmd-bar">
+          <button class="cmd-ic" id="attachBtn" title="Attach file"><svg class="ic"><use href="#i-attach"/></svg></button>
+          <input id="cmdInput" type="text" placeholder="Type a command or speak…" autocomplete="off" />
+          <button class="cmd-ic" id="micBtn" title="Push to talk"><svg class="ic"><use href="#i-mic"/></svg></button>
+          <button class="cmd-send" id="sendBtn" title="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+        <div class="cmd-foot">
+          <span class="hint"><kbd>F8</kbd> talk</span>
+          <span class="hint"><kbd>F9</kbd> hands-free</span>
+          <span class="hint"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd> kill GUI</span>
+          <span class="spacer"></span>
+          <button class="mini-btn" id="cancelBtn">Cancel</button>
+          <button class="mini-btn" id="interruptBtn"><svg class="ic"><use href="#i-stop"/></svg>Interrupt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT ================= -->
+    <aside class="panel sidebar right" id="rightSidebar">
+      <section class="card">
+        <h2 class="card-title"><svg class="ic"><use href="#i-cpu"/></svg> System</h2>
+        <div class="metric" data-metric="cpu"><svg class="ic"><use href="#i-cpu"/></svg><span class="m-label">CPU</span><div class="track"><i></i></div><span class="m-val">—</span></div>
+        <div class="metric" data-metric="ram"><svg class="ic"><use href="#i-ram"/></svg><span class="m-label">RAM</span><div class="track"><i></i></div><span class="m-val">—</span></div>
+        <div class="metric" data-metric="gpu"><svg class="ic"><use href="#i-gpu"/></svg><span class="m-label">GPU</span><div class="track"><i></i></div><span class="m-val">—</span></div>
+        <div class="metric" data-metric="gpuMem"><svg class="ic"><use href="#i-gpu"/></svg><span class="m-label">GPU MEM</span><div class="track"><i></i></div><span class="m-val">—</span></div>
+        <div class="metric" data-metric="disk"><svg class="ic"><use href="#i-disk"/></svg><span class="m-label">DISK</span><div class="track"><i></i></div><span class="m-val">—</span></div>
+        <div class="mini-stats">
+          <div><span class="muted">Latency</span><span class="mono" id="mLatency">—</span></div>
+          <div><span class="muted">Network</span><span class="mono" id="mNetwork">Checking…</span></div>
+          <div><span class="muted">Session</span><span class="mono" id="mSession">00:00:00</span></div>
+          <div><span class="muted">Tokens</span><span class="mono" id="mTokens">—</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><svg class="ic"><use href="#i-speaker"/></svg> Voice</h2>
+        <label class="field"><span>Mic (test)</span><select id="micSelect"></select></label>
+        <div class="voice-inline">
+          <button class="mini-btn" id="micTestBtn">Test Input</button>
+          <span class="mono" id="micTestResult">—</span>
+        </div>
+        <label class="field"><span>Output</span><select id="outSelect"></select></label>
+        <div class="voice-inline">
+          <button class="mini-btn" id="soundSettingsBtn">Audio Settings</button>
+        </div>
+        <label class="field"><span>Engine voice</span><span class="voice-engine" id="voiceEngine">en-GB-RyanNeural</span></label>
+        <label class="slider"><span>Volume</span><input id="volSlider" type="range" min="0" max="100" value="100" /><b id="volVal">100%</b></label>
+        <label class="slider"><span>Speed</span><input id="spdSlider" type="range" min="50" max="150" value="100" /><b id="spdVal">1.0×</b></label>
+        <label class="slider"><span>Sensitivity</span><input id="sensSlider" type="range" min="0" max="100" value="60" /><b id="sensVal">60%</b></label>
+        <div class="voice-actions">
+          <button class="mini-btn" id="muteBtn">Mute</button>
+          <button class="mini-btn" id="stopSpeakBtn"><svg class="ic"><use href="#i-stop"/></svg>Stop Speaking</button>
+          <button class="mini-btn on" id="readAloudToggle">Read Replies On</button>
+          <button class="mini-btn on" id="voiceToggle">Voice On</button>
+          <button class="mini-btn" id="voiceStartBtn" hidden>Start Voice</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><svg class="ic"><use href="#i-bolt"/></svg> Status</h2>
+        <ul class="status-list">
+          <li><i class="dot-pending" id="dotAgent"></i><span id="stAgent">OpenCode — connecting…</span></li>
+          <li><i class="dot-pending" id="dotVoice"></i><span id="stVoice">Voice — checking…</span></li>
+          <li><i class="dot-pending" id="dotAudio"></i><span id="stAudio">Audio engine — checking…</span></li>
+          <li><i class="dot-ok"></i><span>GUI layer — <b id="guiLayerState">Enabled</b></span></li>
+        </ul>
+        <p class="sim-note" id="statusNote">Live status from the bridge.</p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- live views (Sessions / Tools / Files) -->
+  <div class="modal-backdrop" id="viewModal" hidden>
+    <div class="modal view-modal">
+      <div class="modal-head">
+        <h2 id="viewTitle">Live View</h2>
+        <button class="icon-btn" id="closeView"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body" id="viewBody"></div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- settings modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button class="icon-btn" id="closeSettings"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <h3>Appearance</h3>
+          <label class="slider"><span>Interface glow</span><input id="glowSlider" type="range" min="0" max="100" value="70" /><b id="glowVal">70%</b></label>
+          <label class="toggle-row"><span>Reduced motion</span><button class="switch" id="reducedMotion" role="switch" aria-checked="false"><span></span></button></label>
+          <label class="toggle-row"><span>Ambient background</span><button class="switch on" id="ambientToggle" role="switch" aria-checked="true"><span></span></button></label>
+          <label class="toggle-row"><span>Sound cues (processing / executing)</span><button class="switch on" id="cueToggle" role="switch" aria-checked="true"><span></span></button></label>
+        </div>
+        <div class="setting-group">
+          <h3>Rendering profile</h3>
+          <div class="seg small" id="profileSwitch2">
+            <button class="seg-btn" data-profile="eco">ECO 15</button>
+            <button class="seg-btn active" data-profile="balanced">BALANCED 30</button>
+            <button class="seg-btn" data-profile="cinematic">CINEMATIC 60</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <h3>Visualization mode</h3>
+          <div class="seg" id="vizSwitch2">
+            <button class="seg-btn active" data-viz="neural">Neural Core</button>
+            <button class="seg-btn" data-viz="spectrum">Spectrum</button>
+            <button class="seg-btn" data-viz="waveform">Waveform</button>
+            <button class="seg-btn" data-viz="holographic">Holographic</button>
+            <button class="seg-btn" data-viz="minimal">Minimal</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <h3>Shortcuts</h3>
+          <ul class="shortcuts">
+            <li><kbd>F8</kbd><span>Push to talk</span></li>
+            <li><kbd>F9</kbd><span>Toggle hands-free</span></li>
+            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd><span>Quit voice engine</span></li>
+            <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd><span>Disable GUI layer</span></li>
+          </ul>
+        </div>
+        <p class="sim-note">Settings save to this browser automatically.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- approval modal -->
+  <div class="modal-backdrop" id="approvalModal" hidden>
+    <div class="modal approval">
+      <div class="modal-head">
+        <h2>Approval Required</h2>
+        <button class="icon-btn" id="closeApproval"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="approval-lead">The executor wants to take a <b>gated action</b>. Nothing runs until you allow it, sir.</p>
+        <div class="approval-action" id="approvalAction"></div>
+        <p class="sim-note">Gate covers: overwrite, delete, <span class="mono">restore</span>, Vault\Memory writes, installs, anything outside <span class="mono">E:\ghost</span>.</p>
+        <div class="approval-btns">
+          <button class="mini-btn" id="denyBtn">Deny</button>
+          <button class="btn-primary" id="approveBtn">Approve &amp; Run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUI OFF overlay -->
+  <div class="gui-off" id="guiOff" hidden>
+    <div class="guioff-inner">
+      <span class="guioff-tag">GUI PAUSED</span>
+      <h1>GUI OFF</h1>
+      <p>Rendering is paused. The <b>voice engine and executor keep running</b> — untouched, still listening on <kbd>F8</kbd>.</p>
+      <p class="muted">No processes were killed. Use <b>Default (Terminal)</b> for the real OpenCode TUI, or re-enable the GUI below.</p>
+      <button class="btn-primary" id="guiOnBtn"><svg class="ic"><use href="#i-bolt"/></svg>Re-enable GUI</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
