@@ -632,4 +632,7 @@ live wiring.
   a manual private-toggle delay.
 - **Open security item:** `_security_backup\2026-12-08\HKCU_Run.reg` shows six random
   auto-start EXEs under `AppData\Roaming\<random>\` — malware-persistence signature.
-  Not in repo. Verify live HKCU Run key and triage (see daily note 2026-12-13).
+  Not in repo. **Triaged 2026-12-13 (read-only): the live HKCU Run key is clean — those
+  six random entries and their `AppData\Roaming\<random>\` folders are gone; no matching
+  scheduled tasks; remaining Run items are legit; Defender realtime on and current.** The
+  backup is a historical cleanup snapshot. Deeper autoruns audit not done.
