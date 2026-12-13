@@ -635,4 +635,9 @@ live wiring.
   Not in repo. **Triaged 2026-12-13 (read-only): the live HKCU Run key is clean — those
   six random entries and their `AppData\Roaming\<random>\` folders are gone; no matching
   scheduled tasks; remaining Run items are legit; Defender realtime on and current.** The
-  backup is a historical cleanup snapshot. Deeper autoruns audit not done.
+  backup is a historical cleanup snapshot.
+- **Full autorun audit (2026-12-13):** no active backdoor. Removed 5 stale malware names
+  from `HKCU:\...\Explorer\StartupApproved\Run` (NZddkA, DhO6UDHIqA, qZJwHB, uxl1VSZVzB,
+  bNdfzktR); verified clean. `SiteGateStartup` = boss's own `skinwalker\site_gate.py`;
+  Intel `USER_ESRV_SVC_QUEENCREEK` = signed Intel SUR task. Defender exclusions kept on
+  purpose (games need them); PUA/adware autostarts left per boss's "only Trojans" call.
