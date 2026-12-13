@@ -619,3 +619,17 @@ live wiring.
 - **Boss action:** reload the open GUI window (Ctrl+R) so the new `app.js` loads; greeting
   fires once. (**In-browser cue audibility and a full typed→spoken cloud round trip are the
   only things not yet eyeballed/earballed.**)
+
+## Backup / GitHub (2026-12-13)
+
+- Repo: `github.com/afeahdavin/ghost-` — **PUBLIC**. Pushed full progress 2026-12-13
+  (commits `96702c9` + merge `c3e8f42`); remote `main` == local `main`, 96 tracked files.
+- `.gitignore` rewritten to keep the repo lean and private: excludes `downloads/`
+  (2.6 GB), `whisper.cpp/` (946 MB), `tools/audio/` (2.3 GB), `*.exe/*.rar`, venvs,
+  logs, `*.bak*`, `heard.txt` transcripts, `voice_tmp/`, `_security_backup/`, etc.
+- Exposure audit before push: no secrets in the public tree (machine specs and
+  `C:\Users\USER` paths only). Repo held at PUBLIC by boss's call; safe backup beats
+  a manual private-toggle delay.
+- **Open security item:** `_security_backup\2026-12-08\HKCU_Run.reg` shows six random
+  auto-start EXEs under `AppData\Roaming\<random>\` — malware-persistence signature.
+  Not in repo. Verify live HKCU Run key and triage (see daily note 2026-12-13).
